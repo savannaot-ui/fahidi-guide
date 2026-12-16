@@ -6,9 +6,9 @@
 <title>المرشد الثقافي من أصحاب الهمم</title>
 <meta name="claude:search" content="دليل صوتي تفاعلي لحي الفهيدي التاريخي في دبي، مصمم لمساعدة المرشدين الثقافيين من أصحاب الهمم على الاستماع والحفظ والسرد. لكل محطة جمل قصيرة تُقرأ بصوت، ومسميات، وقائمة نقاط للسرد، وأسئلة اختبار، مع إمكانية رفع تسجيل صوتي وصورة لكل مكان. يشبه دليل المتاحف الصوتي وبطاقات المراجعة للامتحان.">
 <style>
-@font-face{font-family:Tajawal;src:url(fonts/Tajawal-Regular.ttf) format("truetype"),url(Tajawal-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
-@font-face{font-family:Tajawal;src:url(fonts/Tajawal-Bold.ttf) format("truetype"),url(Tajawal-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
-@font-face{font-family:Tajawal;src:url(fonts/Tajawal-ExtraBold.ttf) format("truetype"),url(Tajawal-ExtraBold.ttf) format("truetype");font-weight:800;font-display:swap}
+@font-face{font-family:Tajawal;src:url(Tajawal-Regular.ttf) format("truetype"),url(fonts/Tajawal-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Tajawal;src:url(Tajawal-Bold.ttf) format("truetype"),url(fonts/Tajawal-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:Tajawal;src:url(Tajawal-ExtraBold.ttf) format("truetype"),url(fonts/Tajawal-ExtraBold.ttf) format("truetype");font-weight:800;font-display:swap}
 :root{color-scheme:light dark;--z:1;
 --bg:light-dark(#f4e8d0,#1c140d);--card:light-dark(#fffaf0,#2a1f15);--ink:light-dark(#2a190b,#f6ecd9);--soft:light-dark(#6b5440,#cdb89a);
 --wood:light-dark(#6e3f1c,#3a2414);--woodInk:#fff6e6;--sea:light-dark(#0b6466,#4fc1c0);--seaInk:light-dark(#fff,#08201f);
@@ -269,7 +269,7 @@ function home() {
       </div>
       <p class="note">أنجزت ${done.length} من ${STOPS.length} محطة</p>
     </div>
-    ${IMAGE_FILES.includes(1) ? '<img class="heroimg" src="images/01.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace(\'/images/\',\'/\')}" alt="مدخل حي الفهيدي التاريخي">' : scene()}
+    ${IMAGE_FILES.includes(1) ? '<img class="heroimg" src="01.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\'images/01.jpg\'}" alt="مدخل حي الفهيدي التاريخي">' : scene()}
   </section>
   <h2>محطات الجولة بالترتيب</h2>
   <ol class="route">${STOPS.map((s, i) => `<li class="${done.includes(i) ? 'done' : ''}"><a href="#stop-${i + 1}"><span class="num">${done.includes(i) ? '✓' : i + 1}</span><span><b>${s.title}</b><small>${s.summary}</small></span></a></li>`).join('')}</ol>
@@ -325,8 +325,8 @@ function quizBlock(q, k) {
 async function fillStop(i) {
   const n = pad(i + 1);
   const ph = await getMedia('photo-' + n);
-  const src = ph ? URL.createObjectURL(ph) : IMAGE_FILES.includes(i + 1) ? `images/${n}.jpg` : null;
-  if (src) { const f = document.getElementById('photo'); const old = f.querySelector('svg'); const im = new Image(); im.alt = 'صورة ' + STOPS[i].title; im.src = src; im.onload = () => old && old.replaceWith(im); im.onerror = () => { if (!im.dataset.f && !ph) { im.dataset.f = 1; im.src = n + '.jpg'; } }; }
+  const src = ph ? URL.createObjectURL(ph) : IMAGE_FILES.includes(i + 1) ? `${n}.jpg` : null;
+  if (src) { const f = document.getElementById('photo'); const old = f.querySelector('svg'); const im = new Image(); im.alt = 'صورة ' + STOPS[i].title; im.src = src; im.onload = () => old && old.replaceWith(im); im.onerror = () => { if (!im.dataset.f && !ph) { im.dataset.f = 1; im.src = 'images/' + n + '.jpg'; } }; }
   renderOwn(i);
 }
 
@@ -342,16 +342,36 @@ async function renderOwn(i) {
 }
 
 /* تسجيل بالميكروفون إن سمح المتصفح بذلك */
-let rec = null;
+let rec = null, busy = false;
+const fmt = sec => Math.floor(sec / 60) + ':' + String(Math.floor(sec % 60)).padStart(2, '0');
 async function record(btn, onDone) {
-  if (rec) { rec.stop(); return; }
+  if (rec) { if (rec.state === 'recording') { try { rec.requestData(); } catch {} rec.stop(); } return; }
+  if (busy) return; busy = true;
   let stream;
-  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
-  catch { toast('الميكروفون غير متاح هنا. اسمح بالميكروفون، أو سجّل بتطبيق التسجيل ثم اضغط «اختر تسجيلاً من جوالك».'); return; }
-  const chunks = []; rec = new MediaRecorder(stream);
-  rec.ondataavailable = e => chunks.push(e.data);
-  rec.onstop = () => { stream.getTracks().forEach(t => t.stop()); rec = null; btn.innerHTML = I.mic + (btn.classList.contains('recMic') ? ' سجّل الآن' : ' ابدأ التسجيل'); btn.classList.remove('stop'); onDone(new Blob(chunks, { type: chunks[0] && chunks[0].type || 'audio/webm' })); };
-  stopAll(); rec.start(); btn.innerHTML = I.stop + ' أوقف التسجيل'; btn.classList.add('stop'); toast('يسجّل الآن… اقرأ النص');
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+  catch { busy = false; toast('الميكروفون غير متاح هنا. اسمح بالميكروفون، أو سجّل بتطبيق التسجيل ثم اضغط «اختر تسجيلاً من جوالك».'); return; }
+  busy = false;
+  const type = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/aac'].find(t => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t));
+  try { rec = type ? new MediaRecorder(stream, { mimeType: type }) : new MediaRecorder(stream); }
+  catch { stream.getTracks().forEach(t => t.stop()); toast('هذا المتصفح لا يدعم التسجيل. سجّل بتطبيق التسجيل ثم اختر الملف.'); return; }
+  const chunks = [], t0 = Date.now(), label = btn.classList.contains('recMic') ? ' سجّل الآن' : ' ابدأ التسجيل';
+  const tick = () => { btn.innerHTML = I.stop + ' أوقف التسجيل ' + fmt((Date.now() - t0) / 1000); };
+  const timer = setInterval(tick, 500);
+  rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  rec.onstop = () => {
+    clearInterval(timer);
+    const secs = (Date.now() - t0) / 1000, mime = (rec && rec.mimeType) || (chunks[0] && chunks[0].type) || type || 'audio/mp4';
+    stream.getTracks().forEach(t => t.stop()); rec = null;
+    btn.innerHTML = I.mic + label; btn.classList.remove('stop');
+    // تأخير بسيط لأن سفاري يرسل آخر جزء من الصوت بعد الإيقاف
+    setTimeout(() => {
+      const blob = new Blob(chunks, { type: mime.split(';')[0] });
+      if (blob.size < 2000 || secs < 1) { toast('التسجيل قصير جداً أو فارغ. اضغط «سجّل الآن» ثم تكلّم، واضغط «أوقف» بعد أن تنتهي.'); return; }
+      toast('حُفظ التسجيل — المدة ' + fmt(secs));
+      onDone(blob);
+    }, 300);
+  };
+  stopAll(); rec.start(1000); tick(); btn.classList.add('stop'); toast('يسجّل الآن… اقرأ النص، ثم اضغط «أوقف التسجيل»');
 }
 
 function examView() {
@@ -390,7 +410,7 @@ function overviewView() {
   ${STOPS.map((s, i) => `<article class="ov" id="o-${i + 1}">
     <div class="ovhead"><span class="num">${i + 1}</span><h2>${s.title}</h2></div>
     <div class="ovgrid">
-      <div>${IMAGE_FILES.includes(i + 1) ? `<img src="images/${pad(i + 1)}.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('/images/','/')}" alt="${esc(s.title)}" loading="lazy">` : `<div class="nopic">لا توجد صورة بعد</div>`}
+      <div>${IMAGE_FILES.includes(i + 1) ? `<img src="${pad(i + 1)}.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='images/${pad(i + 1)}.jpg'}" alt="${esc(s.title)}" loading="lazy">` : `<div class="nopic">لا توجد صورة بعد</div>`}
         <p class="sum">${s.summary}</p></div>
       <div><h3>الشرح</h3><ol>${s.sentences.map(t => `<li>${t}</li>`).join('')}</ol></div>
     </div>
@@ -506,7 +526,7 @@ app.addEventListener('click', async e => {
     if (my === token) { mark(-1); status(''); } return;
   }
   if (t.id === 'recMe') return record(t, b => { document.getElementById('meOut').innerHTML = '<p>استمع لسردك:</p><audio controls src="' + URL.createObjectURL(b) + '"></audio>'; });
-  if (t.classList.contains('recMic')) { const i = +t.dataset.i; return record(t, async b => { await putMedia('audio-' + pad(i + 1), b); toast('حُفظ تسجيل المحطة ' + (i + 1)); if (cur >= 0) renderOwn(cur); else fillStudio(); }); }
+  if (t.classList.contains('recMic')) { const i = +t.dataset.i; return record(t, async b => { await putMedia('audio-' + pad(i + 1), b); if (cur >= 0) renderOwn(cur); else fillStudio(); }); }
   if (t.dataset.del) { await delMedia('audio-' + pad(+t.dataset.del + 1)); toast('حُذف التسجيل'); return fillStudio(); }
   if (t.id === 'delOwn') { await delMedia('audio-' + pad(cur + 1)); toast('حُذف التسجيل'); return renderOwn(cur); }
   if (t.id === 'copyAll' || t.dataset.copy) {
