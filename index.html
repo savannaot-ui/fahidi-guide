@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المرشد الثقافي من أصحاب الهمم</title>
+<meta name="claude:search" content="دليل صوتي تفاعلي لحي الفهيدي التاريخي في دبي، مصمم لمساعدة المرشدين الثقافيين من أصحاب الهمم على الاستماع والحفظ والسرد. لكل محطة جمل قصيرة تُقرأ بصوت، ومسميات، وقائمة نقاط للسرد، وأسئلة اختبار، مع إمكانية رفع تسجيل صوتي وصورة لكل مكان. يشبه دليل المتاحف الصوتي وبطاقات المراجعة للامتحان.">
+<style>
+@font-face{font-family:Tajawal;src:url(fonts/Tajawal-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Tajawal;src:url(fonts/Tajawal-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:Tajawal;src:url(fonts/Tajawal-ExtraBold.ttf) format("truetype");font-weight:800;font-display:swap}
+:root{color-scheme:light dark;--z:1;
+--bg:light-dark(#f4e8d0,#1c140d);--card:light-dark(#fffaf0,#2a1f15);--ink:light-dark(#2a190b,#f6ecd9);--soft:light-dark(#6b5440,#cdb89a);
+--wood:light-dark(#6e3f1c,#3a2414);--woodInk:#fff6e6;--sea:light-dark(#0b6466,#4fc1c0);--seaInk:light-dark(#fff,#08201f);
+--line:light-dark(#dcc7a2,#4a3825);--ok:light-dark(#1d7a3a,#6fd68f);--bad:light-dark(#b3261e,#ff8a80);--hl:light-dark(#ffe08a,#5c4a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root.hc{--bg:#fff;--card:#fff;--ink:#000;--soft:#000;--wood:#000;--woodInk:#fff;--sea:#003c96;--seaInk:#fff;--line:#000;--ok:#005a1e;--bad:#a00000;--hl:#ffeb3b}
+*{box-sizing:border-box;min-width:0}
+html{font-size:calc(18px * var(--z));scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.7 Tajawal,"Noto Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:4px solid var(--sea);outline-offset:3px}
+a{color:var(--sea)}
+header{background:var(--wood);color:var(--woodInk);position:sticky;top:0;z-index:5}
+.bar{max-width:1100px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 16px}
+.brand{font-weight:800;font-size:1.05rem;color:inherit;text-decoration:none;margin-inline-end:auto;display:flex;align-items:center;gap:10px}
+.brand svg{width:34px;height:34px;flex:none}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.tb{min-height:44px;min-width:44px;padding:4px 12px;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:transparent;color:var(--woodInk);font-weight:700}
+.tb[aria-pressed=true]{background:var(--woodInk);color:var(--wood)}
+main{max-width:1100px;margin:auto;padding:0 16px 60px}
+h1{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.15;margin:.4em 0 .2em;font-weight:800}
+h2{font-size:1.45rem;margin:1.6em 0 .5em;font-weight:800}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;padding:20px 0}
+.hero svg,.heroimg{width:100%;height:auto;border-radius:22px;display:block}
+.heroimg{aspect-ratio:4/3;object-fit:cover}
+.lead{font-size:1.15rem;color:var(--soft);margin:.3em 0 1em}
+.big{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:64px;padding:10px 24px;border-radius:18px;border:0;background:var(--sea);color:var(--seaInk);font-weight:800;font-size:1.2rem;text-decoration:none}
+.big svg{width:30px;height:30px;flex:none}
+.big.alt{background:var(--card);color:var(--ink);border:3px solid var(--line)}
+.big.stop{background:var(--bad);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.route{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.route a{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:14px;color:var(--ink);text-decoration:none;min-height:100%}
+.route a:hover{border-color:var(--sea)}
+.num{flex:none;width:54px;height:54px;border-radius:50%;background:var(--wood);color:var(--woodInk);display:grid;place-items:center;font-weight:800;font-size:1.4rem}
+.done .num{background:var(--ok);color:#fff}
+.route b{display:block;font-size:1.15rem;line-height:1.3}
+.route small{display:block;color:var(--soft);font-size:.9rem;line-height:1.5;margin-top:4px}
+.crumbs{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:14px;color:var(--soft);font-weight:700}
+.photo{margin:10px 0 0;position:relative;border-radius:22px;overflow:hidden;background:var(--card);border:3px solid var(--line)}
+.photo img,.photo svg{width:100%;max-height:52vh;object-fit:cover;display:block}
+.photo label{position:absolute;inset-inline-start:12px;bottom:12px;white-space:nowrap;width:auto}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:12px;background:var(--card);border:2px solid var(--line);font-weight:700;font-size:.95rem;cursor:pointer}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.sum{font-size:1.2rem;font-weight:700;background:var(--card);border-inline-start:8px solid var(--sea);padding:12px 16px;border-radius:12px}
+.status{min-height:1.7em;font-weight:700;color:var(--sea)}
+.sents{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:s}
+.sent{counter-increment:s;width:100%;text-align:start;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:1.2rem;line-height:1.6;min-height:56px}
+.sent::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:800;font-size:1rem;margin-top:2px}
+.sent.on{background:var(--hl);border-color:var(--ink)}
+.hide .sent span{filter:blur(9px)}
+.hide .sent.show span{filter:none}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.term{text-align:start;padding:14px;border-radius:16px;border:3px solid var(--line);background:var(--card);display:grid;gap:4px}
+.term b{font-size:1.35rem;color:var(--sea)}
+.check{list-style:none;padding:0;display:grid;gap:8px}
+.check label{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-size:1.1rem;cursor:pointer;min-height:56px}
+.check input{width:28px;height:28px;flex:none;accent-color:var(--ok)}
+.check input:checked+span{text-decoration:line-through;color:var(--soft)}
+.q{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.q p{font-size:1.2rem;font-weight:800;margin:0 0 10px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.opts{display:grid;gap:8px}
+.opt{min-height:56px;text-align:start;padding:10px 16px;border-radius:14px;border:3px solid var(--line);background:var(--bg);font-size:1.1rem;font-weight:700}
+.opt.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.say{flex:none;width:48px;height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center}
+.say svg{width:26px;height:26px}
+.panel{background:var(--card);border:3px dashed var(--line);border-radius:18px;padding:16px}
+.panel p{margin:.3em 0}
+audio{width:100%;margin-top:8px}
+details{background:var(--card);border-radius:14px;padding:12px 16px;margin-top:20px;border:2px solid var(--line)}
+summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.full{white-space:pre-line}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:30px;flex-wrap:wrap}
+.script{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:14px;break-inside:avoid}
+.script h3{margin:0 0 4px;font-size:1.25rem}
+.script ol{margin:.4em 0;padding-inline-start:1.6em;font-size:1.1rem}
+.script li{margin-bottom:6px}
+.tag{font-size:.85rem;color:var(--soft);font-weight:700}
+.examq{font-size:1.5rem;font-weight:800;margin:10px 0}
+.score{font-size:2.4rem;font-weight:800;color:var(--sea)}
+.note{color:var(--soft);font-size:.92rem}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:700;z-index:9;display:none;max-width:90vw}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px}
+.recrow label{position:relative;cursor:pointer}.recrow input{position:absolute;opacity:0;width:1px;height:1px}
+.recrow label:focus-within{outline:4px solid var(--sea);outline-offset:3px}
+.okmsg{color:var(--ok);font-weight:800;margin:.6em 0 0}
+.toc a.rec{border-color:var(--ok)}.toc a.rec::after{content:' ✓';color:var(--ok)}
+.toc a{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700;text-decoration:none;color:var(--ink);min-height:44px;display:flex;align-items:center}
+.ov{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 18px;margin-bottom:22px}
+.ovhead{display:flex;gap:12px;align-items:center}.ovhead h2{margin:0}
+.ovgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px 24px;margin-top:12px}
+.ov img,.nopic{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block}
+.nopic{background:var(--bg);display:grid;place-items:center;color:var(--soft);font-weight:700;border:2px dashed var(--line)}
+.ov h3{margin:.6em 0 .3em;font-size:1.2rem;color:var(--sea)}
+.ov ol,.ov ul{margin:0;padding-inline-start:1.4em}.ov li{margin-bottom:4px}
+.ov dt{font-weight:800}.ov dd{margin:0 0 8px;color:var(--soft)}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hero svg,.heroimg{order:-1}.brand span{font-size:.95rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{header,.pager,.no-print{display:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="13" y="4" width="14" height="32" fill="currentColor"/><rect x="16" y="8" width="2.5" height="12" fill="#6e3f1c"/><rect x="21.5" y="8" width="2.5" height="12" fill="#6e3f1c"/><rect x="4" y="22" width="32" height="14" fill="currentColor" opacity=".8"/></svg><span>المرشد الثقافي من أصحاب الهمم</span></a>
+    <div class="tools" role="group" aria-label="إعدادات القراءة">
+      <button class="tb" id="zOut" aria-label="تصغير الخط">أ−</button>
+      <button class="tb" id="zIn" aria-label="تكبير الخط">أ+</button>
+      <button class="tb" id="rate" aria-label="سرعة الصوت">سرعة: بطيئة</button>
+      <button class="tb" id="hc" aria-pressed="false">تباين عالٍ</button>
+    </div>
+  </div>
+</header>
+<main id="app" tabindex="-1"><p>جاري تحميل الدليل…</p></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script>
+{
+const app = document.getElementById('app');
+const pad = n => String(n).padStart(2, '0');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('fahidi:' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('fahidi:' + k, JSON.stringify(v)); } catch {} }
+};
+const RATES = [[0.7, 'بطيئة'], [0.85, 'متوسطة'], [1, 'عادية']];
+let set = Object.assign({ z: 1, r: 0, hc: false }, store.get('settings', {}));
+let done = store.get('done16', []);
+
+const I = {
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18 12 7 19V5z"/></svg>',
+  stop: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect fill="currentColor" x="6" y="6" width="12" height="12" rx="2"/></svg>',
+  rep: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M4 11a8 8 0 0 1 14-5l2 2M20 13a8 8 0 0 1-14 5l-2-2"/><path fill="currentColor" d="M21 3v6h-6zM3 21v-6h6z"/></svg>',
+  spk: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>',
+  mic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect fill="currentColor" x="9" y="3" width="6" height="11" rx="3"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 11a6 6 0 0 0 12 0M12 17v4"/></svg>',
+  up: '<svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 16V4m-5 5 5-5 5 5M4 20h16"/></svg>'
+};
+
+/* صورة توضيحية لحي الفهيدي: بيوت وبراجيل وخور */
+const scene = (label) => `<svg viewBox="0 0 800 420" role="img" aria-label="${esc(label || 'رسم لبيوت حي الفهيدي والبراجيل والخور')}">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c98b"/><stop offset="1" stop-color="#fbe7c4"/></linearGradient></defs>
+<rect width="800" height="420" fill="url(#sky)"/><circle cx="640" cy="95" r="46" fill="#fff4d6"/>
+<g fill="#d8b98a"><rect x="40" y="120" width="90" height="230"/><rect x="330" y="80" width="100" height="270"/><rect x="600" y="140" width="80" height="210"/></g>
+<g fill="#8a5a30">${[52,72,92,112].map(x=>`<rect x="${x}" y="140" width="9" height="90"/>`).join('')}${[344,366,388,410].map(x=>`<rect x="${x}" y="100" width="10" height="110"/>`).join('')}${[612,632,652].map(x=>`<rect x="${x}" y="160" width="9" height="80"/>`).join('')}</g>
+<g fill="#c9a777">${[40,62,84,106].map(x=>`<rect x="${x}" y="108" width="14" height="14"/>`).join('')}${[330,354,378,402].map(x=>`<rect x="${x}" y="66" width="16" height="16"/>`).join('')}${[600,622,644,666].map(x=>`<rect x="${x}" y="128" width="12" height="13"/>`).join('')}</g>
+<rect x="0" y="250" width="800" height="110" fill="#e8d2aa"/>
+<rect x="150" y="215" width="170" height="145" fill="#e2c799"/><rect x="450" y="205" width="140" height="155" fill="#e2c799"/>
+<g fill="none" stroke="#b8966a" stroke-width="3"><path d="M0 268H800"/></g>
+<path d="M205 360v-78a30 30 0 0 1 60 0v78z" fill="#6e3f1c"/><rect x="222" y="300" width="26" height="60" fill="#8f5a2c"/><rect x="243" y="318" width="10" height="4" fill="#3a2414"/>
+<g fill="#6e3f1c">${[470,520,560].map(x=>`<rect x="${x}" y="240" width="22" height="34" rx="11"/>`).join('')}${[60,95].map(x=>`<rect x="${x}" y="280" width="20" height="30" rx="10"/>`).join('')}</g>
+<rect x="0" y="360" width="800" height="60" fill="#1b7c7a"/><g stroke="#7fd0c8" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M40 385h60M200 400h80M420 382h50M600 398h90"/></g>
+<path d="M520 372h150l-25 22h-110z" fill="#5a3418"/><path d="M590 372V300l45 60z" fill="#fff7e8"/><rect x="588" y="296" width="4" height="76" fill="#3a2414"/>
+</svg>`;
+
+/* ---------- تخزين الوسائط على الجهاز (IndexedDB) ---------- */
+let dbp = null;
+function db() {
+  if (!dbp) dbp = new Promise((res, rej) => {
+    try { const r = indexedDB.open('fahidi-guide', 1); r.onupgradeneeded = () => r.result.createObjectStore('media'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); }
+  });
+  return dbp;
+}
+async function idb(mode, fn) {
+  try { const d = await db(); return await new Promise((res, rej) => { const t = d.transaction('media', mode); const q = fn(t.objectStore('media')); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }); } catch { return null; }
+}
+const getMedia = k => idb('readonly', s => s.get(k));
+const putMedia = (k, v) => idb('readwrite', s => s.put(v, k));
+const delMedia = k => idb('readwrite', s => s.delete(k));
+
+/* ---------- الصوت ---------- */
+const audio = new Audio();
+let token = 0, voice = null;
+function pickVoice() {
+  const vs = speechSynthesis.getVoices().filter(v => /^ar/i.test(v.lang));
+  voice = vs.find(v => /SA/i.test(v.lang)) || vs.find(v => /AE/i.test(v.lang)) || vs[0] || null;
+}
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+const rate = () => RATES[set.r][0];
+function speak(text) {
+  return new Promise(res => {
+    if (!('speechSynthesis' in window)) { toast('هذا الجهاز لا يدعم القراءة الصوتية — ارفع تسجيلك الصوتي'); return res(); }
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = voice ? voice.lang : 'ar-SA'; if (voice) u.voice = voice;
+    u.rate = rate(); u.onend = res; u.onerror = res;
+    speechSynthesis.speak(u);
+  });
+}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function stopAll() { token++; try { speechSynthesis.cancel(); } catch {} audio.pause(); mark(-1); status(''); }
+function playUrl(url) {
+  return new Promise(res => { audio.src = url; audio.playbackRate = rate() < 1 ? 0.9 : 1; audio.onended = res; audio.onerror = res; audio.play().catch(res); });
+}
+
+function toast(t) { const el = document.getElementById('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => el.style.display = 'none', 3500); }
+function status(t) { const el = document.getElementById('status'); if (el) el.textContent = t; }
+function mark(i) {
+  document.querySelectorAll('.sent').forEach((b, j) => b.classList.toggle('on', j === i));
+  const b = document.querySelectorAll('.sent')[i];
+  if (b) b.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+
+async function ownAudio(i) {
+  const blob = await getMedia('audio-' + pad(i + 1));
+  if (blob) return URL.createObjectURL(blob);
+  if (AUDIO_FILES.includes(i + 1)) return 'audio/' + pad(i + 1) + '.mp3';
+  return null;
+}
+
+/* تشغيل الشرح كاملاً: التسجيل الخاص إن وجد، وإلا القراءة الآلية جملة بجملة */
+async function playAll(i) {
+  stopAll(); const my = ++token;
+  const url = await ownAudio(i);
+  if (url) { status('يعمل الآن: تسجيلك الصوتي'); await playUrl(url); if (my === token) status(''); return; }
+  const S = STOPS[i].sentences;
+  for (let k = 0; k < S.length && my === token; k++) { mark(k); status(`الجملة ${k + 1} من ${S.length}`); await speak(S[k]); await wait(350); }
+  if (my === token) { mark(-1); status('انتهى الشرح'); }
+}
+/* استمع وكرّر: جملة ثم وقت لتكرارها */
+async function listenRepeat(i) {
+  stopAll(); const my = ++token;
+  const S = STOPS[i].sentences;
+  for (let k = 0; k < S.length && my === token; k++) {
+    mark(k); status(`استمع… (${k + 1} من ${S.length})`);
+    await speak(S[k]); if (my !== token) return;
+    status('دورك الآن: كرّر الجملة بصوتك');
+    await wait(Math.max(2500, S[k].length * 110 / rate()));
+  }
+  if (my === token) { mark(-1); status('أحسنت! أنهيت التكرار'); }
+}
+async function playOne(i, k) {
+  stopAll(); const my = ++token; mark(k); status('استمع للجملة');
+  await speak(STOPS[i].sentences[k]);
+  if (my === token) status('');
+}
+
+/* ---------- العرض ---------- */
+function applySettings() {
+  document.documentElement.style.setProperty('--z', set.z);
+  document.documentElement.classList.toggle('hc', set.hc);
+  document.getElementById('hc').setAttribute('aria-pressed', set.hc);
+  document.getElementById('rate').textContent = 'سرعة: ' + RATES[set.r][1];
+  store.set('settings', set);
+}
+
+function home() {
+  const last = store.get('last', 0);
+  return `<section class="hero">
+    <div>
+      <h1>دليل حي الفهيدي التاريخي</h1>
+      <p class="lead">استمع لكل محطة جملة جملة، وكرّرها بصوتك، وتعلّم المسميات، ثم اختبر نفسك واستعد لسرد الشرح أمام الزوار وفي الامتحان النهائي.</p>
+      <div class="row">
+        <a class="big" href="#stop-${last + 1}">${I.play} ${last ? 'أكمل من المحطة ' + (last + 1) : 'ابدأ الجولة'}</a>
+        <a class="big alt" href="#all">المشهد العام</a>
+        <a class="big alt" href="#exam">اختبار المراجعة</a>
+      </div>
+      <p class="note">أنجزت ${done.length} من ${STOPS.length} محطة</p>
+    </div>
+    ${IMAGE_FILES.includes(1) ? '<img class="heroimg" src="images/01.jpg" alt="مدخل حي الفهيدي التاريخي">' : scene()}
+  </section>
+  <h2>محطات الجولة بالترتيب</h2>
+  <ol class="route">${STOPS.map((s, i) => `<li class="${done.includes(i) ? 'done' : ''}"><a href="#stop-${i + 1}"><span class="num">${done.includes(i) ? '✓' : i + 1}</span><span><b>${s.title}</b><small>${s.summary}</small></span></a></li>`).join('')}</ol>
+  <h2>للمرشد والمدرّب</h2>
+  <div class="row"><a class="big" href="#scripts">${I.mic} استوديو التسجيل</a><a class="big alt" href="#help">طريقة الاستخدام</a></div>`;
+}
+
+function stopView(i) {
+  const s = STOPS[i];
+  return `<div class="crumbs"><a href="#home">الرئيسية</a><span>المحطة ${i + 1} من ${STOPS.length}</span></div>
+  <figure class="photo" id="photo">${scene('صورة المكان: ' + s.title)}<label class="chip no-print">${I.up} تغيير الصورة<input type="file" accept="image/*" id="photoIn"></label></figure>
+  <h1>${s.title}</h1>
+  <p class="sum">${s.summary}</p>
+  <div class="row no-print">
+    <button class="big" id="pAll">${I.play} استمع للشرح كاملاً</button>
+    <button class="big alt" id="pRep">${I.rep} استمع وكرّر</button>
+    <button class="big stop" id="pStop">${I.stop} إيقاف</button>
+  </div>
+  <p class="status" id="status" aria-live="polite"></p>
+  <h2>الشرح جملة جملة</h2>
+  <p class="note">اضغط على أي جملة لتسمعها وحدها. اضغط مرة أخرى لتكرارها.</p>
+  <label class="chip no-print" style="margin-bottom:10px"><input type="checkbox" id="hideT"> اختبر ذاكرتي: أخفِ الجمل</label>
+  <ol class="sents" id="sents">${s.sentences.map((t, k) => `<li><button class="sent" data-k="${k}"><span>${t}</span></button></li>`).join('')}</ol>
+
+  <h2>المسميات</h2>
+  <div class="terms">${s.terms.map(([t, m]) => `<button class="term" data-say="${esc(t + '. ' + m)}"><b>${t}</b><span>${m}</span></button>`).join('')}</div>
+
+  <h2>اسرد الشرح بنفسك</h2>
+  <p class="note">احكِ الشرح بصوتك. كلما ذكرت نقطة، ضع عليها علامة.</p>
+  <ul class="check" id="pts">${s.points.map((p, k) => `<li><label><input type="checkbox" data-k="${k}"><span>${p}</span></label></li>`).join('')}</ul>
+  <div class="panel no-print"><p><b>سجّل سردك واستمع له</b></p><div class="row"><button class="big alt" id="recMe">${I.mic} ابدأ التسجيل</button></div><div id="meOut"></div></div>
+
+  <h2>اختبر نفسك</h2>
+  <div id="quiz">${s.quiz.map((q, k) => quizBlock(q, k)).join('')}</div>
+
+  <h2>صوتي لهذه المحطة</h2>
+  <div class="panel no-print" id="own"></div>
+
+  <details><summary>النص الأصلي الكامل</summary><p class="full">${s.full}</p></details>
+
+  <nav class="pager no-print">
+    ${i > 0 ? `<a class="big alt" href="#stop-${i}">→ المحطة السابقة</a>` : '<span></span>'}
+    ${i < STOPS.length - 1 ? `<a class="big" href="#stop-${i + 2}">المحطة التالية ←</a>` : `<a class="big" href="#exam">اختبار المراجعة ←</a>`}
+  </nav>`;
+}
+
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function quizBlock(q, k) {
+  return `<div class="q" data-q="${k}"><p><span>${q[0]}</span><button class="say" data-say="${esc(q[0] + '. ' + q[1].join('، أو '))}" aria-label="اقرأ السؤال">${I.spk}</button></p>
+  <div class="opts">${shuffle(q[1]).map(o => `<button class="opt" data-ok="${o === q[1][0] ? 1 : 0}">${o}</button>`).join('')}</div></div>`;
+}
+
+async function fillStop(i) {
+  const n = pad(i + 1);
+  const ph = await getMedia('photo-' + n);
+  const src = ph ? URL.createObjectURL(ph) : IMAGE_FILES.includes(i + 1) ? `images/${n}.jpg` : null;
+  if (src) { const f = document.getElementById('photo'); const old = f.querySelector('svg'); const im = new Image(); im.alt = 'صورة ' + STOPS[i].title; im.src = src; im.onload = () => old && old.replaceWith(im); }
+  renderOwn(i);
+}
+
+async function renderOwn(i) {
+  const el = document.getElementById('own'); if (!el) return;
+  const url = await ownAudio(i);
+  el.innerHTML = `${url ? `<p><b>يوجد تسجيل لهذه المحطة.</b> زر «استمع للشرح كاملاً» يشغّل صوتك.</p><audio controls src="${url}"></audio>` : '<p>لا يوجد تسجيل بعد. الآن يُقرأ الشرح بالصوت الآلي.</p>'}
+  <p><b>نص التسجيل:</b> اقرأ الجمل المكتوبة في «الشرح جملة جملة» أعلى الصفحة.</p>${recButtons(i)}
+  <div class="row" style="margin-top:10px">
+    ${url ? '<button class="chip" id="delOwn">حذف التسجيل</button>' : ''}
+  </div>
+  <p class="note">يُحفظ التسجيل في هذا الجهاز فقط. كل المحطات في <a href="#scripts">استوديو التسجيل</a>.</p>`;
+}
+
+/* تسجيل بالميكروفون إن سمح المتصفح بذلك */
+let rec = null;
+async function record(btn, onDone) {
+  if (rec) { rec.stop(); return; }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch { toast('الميكروفون غير متاح هنا. اسمح بالميكروفون، أو سجّل بتطبيق التسجيل ثم اضغط «اختر تسجيلاً من جوالك».'); return; }
+  const chunks = []; rec = new MediaRecorder(stream);
+  rec.ondataavailable = e => chunks.push(e.data);
+  rec.onstop = () => { stream.getTracks().forEach(t => t.stop()); rec = null; btn.innerHTML = I.mic + (btn.classList.contains('recMic') ? ' سجّل الآن' : ' ابدأ التسجيل'); btn.classList.remove('stop'); onDone(new Blob(chunks, { type: chunks[0] && chunks[0].type || 'audio/webm' })); };
+  stopAll(); rec.start(); btn.innerHTML = I.stop + ' أوقف التسجيل'; btn.classList.add('stop'); toast('يسجّل الآن… اقرأ النص');
+}
+
+function examView() {
+  return `<div class="crumbs"><a href="#home">الرئيسية</a><span>المراجعة</span></div>
+  <h1>اختبار المراجعة</h1>
+  <p class="lead">عشرة أسئلة من كل المحطات. اسمع السؤال واختر الإجابة.</p>
+  <div id="ex"></div>
+  <h2>ملخص كل المحطات بالترتيب</h2>
+  <div class="row no-print"><button class="big" id="sumAll">${I.play} استمع لكل الملخصات</button><button class="big stop" id="sumStop">${I.stop} إيقاف</button></div>
+  <p class="status" id="status" aria-live="polite"></p>
+  <ol class="sents">${STOPS.map((s, i) => `<li><button class="sent" data-say="${esc('المحطة ' + (i + 1) + '. ' + s.title + '. ' + s.summary)}"><span><b>${s.title}:</b> ${s.summary}</span></button></li>`).join('')}</ol>`;
+}
+let exam = null;
+function newExam() {
+  const all = []; STOPS.forEach((s, i) => s.quiz.forEach(q => all.push([i, q])));
+  exam = { qs: shuffle(all).slice(0, 10), k: 0, score: 0, answered: false };
+  drawExam();
+}
+function drawExam() {
+  const el = document.getElementById('ex'); if (!el) return;
+  if (exam.k >= exam.qs.length) {
+    el.innerHTML = `<div class="q"><p>انتهى الاختبار</p><div class="score">${exam.score} من ${exam.qs.length}</div><p>${exam.score >= 8 ? 'ممتاز! أنت جاهز.' : 'راجع المحطات التي أخطأت فيها، ثم حاول مرة أخرى.'}</p><button class="big" id="again">${I.rep} اختبار جديد</button></div>`;
+    speak(`حصلت على ${exam.score} من ${exam.qs.length}`);
+    return;
+  }
+  const [si, q] = exam.qs[exam.k];
+  el.innerHTML = `<p class="tag">السؤال ${exam.k + 1} من ${exam.qs.length}</p>` + quizBlock(q, 'x').replace('<div class="q"', `<div class="q" data-stop="${si}"`) + `<p class="note" id="exHint"></p><button class="big" id="exNext" hidden>السؤال التالي ←</button>`;
+  exam.answered = false;
+}
+
+function overviewView() {
+  return `<div class="crumbs"><a href="#home">الرئيسية</a><span>المشهد العام</span></div>
+  <h1>المشهد العام: الجولة كاملة</h1>
+  <p class="lead">كل المحطات في صفحة واحدة بالترتيب: الصورة، والملخص، والشرح، والمسميات، ونقاط السرد.</p>
+  <nav class="toc no-print">${STOPS.map((s, i) => `<a href="#o-${i + 1}">${i + 1}. ${s.title}</a>`).join('')}</nav>
+  ${STOPS.map((s, i) => `<article class="ov" id="o-${i + 1}">
+    <div class="ovhead"><span class="num">${i + 1}</span><h2>${s.title}</h2></div>
+    <div class="ovgrid">
+      <div>${IMAGE_FILES.includes(i + 1) ? `<img src="images/${pad(i + 1)}.jpg" alt="${esc(s.title)}" loading="lazy">` : `<div class="nopic">لا توجد صورة بعد</div>`}
+        <p class="sum">${s.summary}</p></div>
+      <div><h3>الشرح</h3><ol>${s.sentences.map(t => `<li>${t}</li>`).join('')}</ol></div>
+    </div>
+    <div class="ovgrid">
+      <div><h3>المسميات</h3><dl>${s.terms.map(([t, m]) => `<dt>${t}</dt><dd>${m}</dd>`).join('')}</dl></div>
+      <div><h3>نقاط السرد</h3><ul>${s.points.map(p => `<li>${p}</li>`).join('')}</ul>
+        <a class="chip no-print" href="#stop-${i + 1}">${I.play} افتح المحطة واستمع</a></div>
+    </div>
+  </article>`).join('')}`;
+}
+
+function recButtons(i) {
+  return `<div class="row recrow">
+    <button class="big recMic" data-i="${i}">${I.mic} سجّل الآن</button>
+    <label class="big alt">${I.up} اختر تسجيلاً من جوالك<input class="audIn" data-i="${i}" type="file" accept="audio/*"></label>
+  </div>`;
+}
+function scriptsView() {
+  return `<div class="crumbs"><a href="#home">الرئيسية</a><span>استوديو التسجيل</span></div>
+  <h1>استوديو التسجيل</h1>
+  <div class="panel"><p><b>كيف تسجّل كل محطة:</b></p>
+  <ol><li>اختر المحطة من القائمة تحت.</li>
+  <li>اضغط «سجّل الآن». أول مرة يسألك الجوال عن الميكروفون: اضغط «سماح».</li>
+  <li>اقرأ النص ببطء، مع وقفة قصيرة بعد كل جملة، ثم اضغط «أوقف التسجيل».</li>
+  <li>إذا لم يعمل الميكروفون: سجّل بتطبيق «المذكرات الصوتية» ثم اضغط «اختر تسجيلاً من جوالك».</li>
+  <li>بعد الحفظ تظهر علامة ✓ وزر لسماع تسجيلك.</li>
+  <li>التسجيل يُحفظ في هذا الجهاز. لكي يصل لكل المرشدين، أرسل الملفات لتُضاف إلى الدليل.</li></ol>
+  <div class="row no-print"><button class="big alt" id="copyAll">نسخ كل النصوص</button></div></div>
+  <nav class="toc no-print">${STOPS.map((s, i) => `<a href="#r-${i + 1}" id="rt-${i + 1}">${i + 1}. ${s.title}</a>`).join('')}</nav>
+  ${STOPS.map((s, i) => `<div class="script" id="r-${i + 1}"><h3>المحطة ${i + 1}: ${s.title}</h3><span class="tag">اسم الملف: ${pad(i + 1)} — عدد الجمل: ${s.sentences.length}</span>
+  <ol>${s.sentences.map(t => `<li>${t}</li>`).join('')}</ol>
+  ${recButtons(i)}<div class="recstate" id="rs-${i}"></div></div>`).join('')}`;
+}
+async function fillStudio() {
+  for (let i = 0; i < STOPS.length; i++) {
+    const el = document.getElementById('rs-' + i); if (!el) return;
+    const url = await ownAudio(i);
+    el.innerHTML = url ? `<p class="okmsg">✓ تم تسجيل هذه المحطة</p><audio controls src="${url}"></audio><button class="chip" data-del="${i}">حذف وإعادة التسجيل</button>` : '<p class="note">لم تُسجَّل بعد</p>';
+    const t = document.getElementById('rt-' + (i + 1)); if (t) t.classList.toggle('rec', !!url);
+  }
+}
+const scriptText = i => `المحطة ${i + 1}: ${STOPS[i].title}\n` + STOPS[i].sentences.join('\n');
+
+function helpView() {
+  return `<div class="crumbs"><a href="#home">الرئيسية</a><span>طريقة الاستخدام</span></div>
+  <h1>طريقة الاستخدام</h1>
+  <ol class="sents">
+  ${['افتح المحطة التي تقف عندها في الجولة.', 'اضغط «استمع للشرح كاملاً» لتسمع الشرح.', 'اضغط «استمع وكرّر»: تسمع جملة، ثم تكررها بصوتك.', 'اضغط على أي جملة لتسمعها مرة أخرى.', 'تعلّم المسميات: اضغط على البطاقة لتسمع الكلمة ومعناها.', 'اسرد الشرح بنفسك، وضع علامة على كل نقطة تذكرها.', 'أجب عن أسئلة «اختبر نفسك».', 'قبل الامتحان: افتح «اختبار المراجعة» واستمع لكل الملخصات.'].map(t => `<li><button class="sent" data-say="${esc(t)}"><span>${t}</span></button></li>`).join('')}
+  </ol>
+  <h2>إعدادات تساعدك</h2>
+  <p>في أعلى الصفحة: «أ+» لتكبير الخط، «سرعة» لإبطاء الصوت، و«تباين عالٍ» لألوان أوضح.</p>
+  <h2>إذا لم يُسمع صوت</h2>
+  <p>القراءة الآلية تحتاج صوتاً عربياً في الجهاز. في الآيفون: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← العربية. في أندرويد: الإعدادات ← تحويل النص إلى كلام ← اللغة العربية. وأفضل حل: تسجيل صوت المرشد لكل محطة ورفعه.</p>
+  <p class="note">${voice ? 'الصوت العربي المستخدم الآن: ' + esc(voice.name) : 'لم يُعثر على صوت عربي في هذا المتصفح حتى الآن.'}</p>`;
+}
+
+/* ---------- التوجيه ---------- */
+let cur = -1;
+function route() {
+  stopAll();
+  const h = location.hash.slice(1);
+  const m = /^stop-(\d+)$/.exec(h);
+  cur = -1;
+  if (m && +m[1] >= 1 && +m[1] <= STOPS.length) { cur = +m[1] - 1; store.set('last', cur); app.innerHTML = stopView(cur); fillStop(cur); document.title = STOPS[cur].title + ' — دليل الفهيدي'; }
+  else if (h === 'exam') { app.innerHTML = examView(); newExam(); document.title = 'اختبار المراجعة — دليل الفهيدي'; }
+  else if (h === 'all') { app.innerHTML = overviewView(); document.title = 'المشهد العام — دليل الفهيدي'; }
+  else if (h === 'scripts') { app.innerHTML = scriptsView(); fillStudio(); document.title = 'استوديو التسجيل — دليل الفهيدي'; }
+  else if (h === 'help') { app.innerHTML = helpView(); document.title = 'طريقة الاستخدام — دليل الفهيدي'; }
+  else { app.innerHTML = home(); document.title = 'المرشد الثقافي من أصحاب الهمم'; }
+  window.scrollTo(0, 0); app.focus({ preventScroll: true });
+}
+
+function markDone(i) { if (!done.includes(i)) { done.push(i); store.set('done16', done); } }
+
+/* ---------- الأحداث ---------- */
+document.getElementById('zIn').onclick = () => { set.z = Math.min(1.6, +(set.z + 0.1).toFixed(1)); applySettings(); };
+document.getElementById('zOut').onclick = () => { set.z = Math.max(0.8, +(set.z - 0.1).toFixed(1)); applySettings(); };
+document.getElementById('rate').onclick = () => { set.r = (set.r + 1) % RATES.length; applySettings(); toast('سرعة الصوت: ' + RATES[set.r][1]); };
+document.getElementById('hc').onclick = () => { set.hc = !set.hc; applySettings(); };
+
+app.addEventListener('click', async e => {
+  const t = e.target.closest('button, input');
+  if (!t) return;
+  if (t.id === 'pAll') return playAll(cur);
+  if (t.id === 'pRep') return listenRepeat(cur);
+  if (t.id === 'pStop' || t.id === 'sumStop') return stopAll();
+  if (t.classList.contains('sent')) {
+    if (t.dataset.say) { stopAll(); t.classList.add('on'); await speak(t.dataset.say); t.classList.remove('on'); return; }
+    t.classList.add('show'); return playOne(cur, +t.dataset.k);
+  }
+  if (t.dataset.say) { stopAll(); return speak(t.dataset.say); }
+  if (t.classList.contains('opt')) {
+    const box = t.closest('.q'); if (box.dataset.solved) return;
+    const ok = t.dataset.ok === '1';
+    t.classList.add(ok ? 'right' : 'wrong');
+    stopAll(); speak(ok ? 'أحسنت! إجابة صحيحة' : 'حاول مرة أخرى');
+    if (box.dataset.q === 'x') {
+      if (exam.answered) return;
+      exam.answered = true; box.dataset.solved = 1;
+      if (ok) exam.score++; else box.querySelector('[data-ok="1"]').classList.add('right');
+      document.getElementById('exHint').textContent = 'من محطة: ' + STOPS[+box.dataset.stop].title;
+      const nx = document.getElementById('exNext'); nx.hidden = false; nx.focus();
+      return;
+    }
+    if (ok) { box.dataset.solved = 1; if ([...document.querySelectorAll('#quiz .q')].every(q => q.dataset.solved)) { markDone(cur); toast('ممتاز! أنهيت هذه المحطة'); } }
+    return;
+  }
+  if (t.id === 'exNext') { exam.k++; drawExam(); return; }
+  if (t.id === 'again') return newExam();
+  if (t.id === 'sumAll') {
+    stopAll(); const my = ++token; const items = [...document.querySelectorAll('.sent')];
+    for (let k = 0; k < items.length && my === token; k++) { mark(k); status(`المحطة ${k + 1} من ${items.length}`); await speak(items[k].dataset.say); await wait(400); }
+    if (my === token) { mark(-1); status(''); } return;
+  }
+  if (t.id === 'recMe') return record(t, b => { document.getElementById('meOut').innerHTML = '<p>استمع لسردك:</p><audio controls src="' + URL.createObjectURL(b) + '"></audio>'; });
+  if (t.classList.contains('recMic')) { const i = +t.dataset.i; return record(t, async b => { await putMedia('audio-' + pad(i + 1), b); toast('حُفظ تسجيل المحطة ' + (i + 1)); if (cur >= 0) renderOwn(cur); else fillStudio(); }); }
+  if (t.dataset.del) { await delMedia('audio-' + pad(+t.dataset.del + 1)); toast('حُذف التسجيل'); return fillStudio(); }
+  if (t.id === 'delOwn') { await delMedia('audio-' + pad(cur + 1)); toast('حُذف التسجيل'); return renderOwn(cur); }
+  if (t.id === 'copyAll' || t.dataset.copy) {
+    const txt = t.id === 'copyAll' ? STOPS.map((s, i) => scriptText(i)).join('\n\n') : scriptText(+t.dataset.copy);
+    try { await navigator.clipboard.writeText(txt); toast('تم النسخ'); } catch { toast('لم يسمح المتصفح بالنسخ — حدّد النص وانسخه يدوياً'); }
+  }
+});
+
+app.addEventListener('change', async e => {
+  const t = e.target;
+  if (t.id === 'hideT') document.getElementById('sents').classList.toggle('hide', t.checked);
+  if (t.id === 'photoIn' && t.files[0]) { await putMedia('photo-' + pad(cur + 1), t.files[0]); toast('حُفظت الصورة'); fillStop(cur); }
+  if (t.classList.contains('audIn') && t.files[0]) { const i = +t.dataset.i; await putMedia('audio-' + pad(i + 1), t.files[0]); toast('حُفظ تسجيل المحطة ' + (i + 1)); if (cur >= 0) renderOwn(cur); else fillStudio(); }
+  if (t.closest && t.closest('#pts')) {
+    const all = [...document.querySelectorAll('#pts input')];
+    if (all.every(x => x.checked)) { speak('ممتاز! ذكرت كل النقاط'); toast('ذكرت كل النقاط'); }
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (cur < 0 || e.target.matches('input, select, textarea')) return;
+  if (e.key === 'ArrowLeft' && cur < STOPS.length - 1) location.hash = 'stop-' + (cur + 2);
+  if (e.key === 'ArrowRight' && cur > 0) location.hash = 'stop-' + cur;
+  if (e.key === ' ' && e.target === document.body) { e.preventDefault(); playAll(cur); }
+});
+
+window.addEventListener('hashchange', () => { if (/^#[or]-\d+$/.test(location.hash)) return; route(); });
+applySettings();
+route();
+}
+</script>
+</body>
+</html>
