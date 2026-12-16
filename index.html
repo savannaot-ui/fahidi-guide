@@ -6,9 +6,9 @@
 <title>المرشد الثقافي من أصحاب الهمم</title>
 <meta name="claude:search" content="دليل صوتي تفاعلي لحي الفهيدي التاريخي في دبي، مصمم لمساعدة المرشدين الثقافيين من أصحاب الهمم على الاستماع والحفظ والسرد. لكل محطة جمل قصيرة تُقرأ بصوت، ومسميات، وقائمة نقاط للسرد، وأسئلة اختبار، مع إمكانية رفع تسجيل صوتي وصورة لكل مكان. يشبه دليل المتاحف الصوتي وبطاقات المراجعة للامتحان.">
 <style>
-@font-face{font-family:Tajawal;src:url(fonts/Tajawal-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
-@font-face{font-family:Tajawal;src:url(fonts/Tajawal-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
-@font-face{font-family:Tajawal;src:url(fonts/Tajawal-ExtraBold.ttf) format("truetype");font-weight:800;font-display:swap}
+@font-face{font-family:Tajawal;src:url(fonts/Tajawal-Regular.ttf) format("truetype"),url(Tajawal-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Tajawal;src:url(fonts/Tajawal-Bold.ttf) format("truetype"),url(Tajawal-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:Tajawal;src:url(fonts/Tajawal-ExtraBold.ttf) format("truetype"),url(Tajawal-ExtraBold.ttf) format("truetype");font-weight:800;font-display:swap}
 :root{color-scheme:light dark;--z:1;
 --bg:light-dark(#f4e8d0,#1c140d);--card:light-dark(#fffaf0,#2a1f15);--ink:light-dark(#2a190b,#f6ecd9);--soft:light-dark(#6b5440,#cdb89a);
 --wood:light-dark(#6e3f1c,#3a2414);--woodInk:#fff6e6;--sea:light-dark(#0b6466,#4fc1c0);--seaInk:light-dark(#fff,#08201f);
@@ -269,7 +269,7 @@ function home() {
       </div>
       <p class="note">أنجزت ${done.length} من ${STOPS.length} محطة</p>
     </div>
-    ${IMAGE_FILES.includes(1) ? '<img class="heroimg" src="images/01.jpg" alt="مدخل حي الفهيدي التاريخي">' : scene()}
+    ${IMAGE_FILES.includes(1) ? '<img class="heroimg" src="images/01.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace(\'/images/\',\'/\')}" alt="مدخل حي الفهيدي التاريخي">' : scene()}
   </section>
   <h2>محطات الجولة بالترتيب</h2>
   <ol class="route">${STOPS.map((s, i) => `<li class="${done.includes(i) ? 'done' : ''}"><a href="#stop-${i + 1}"><span class="num">${done.includes(i) ? '✓' : i + 1}</span><span><b>${s.title}</b><small>${s.summary}</small></span></a></li>`).join('')}</ol>
@@ -326,7 +326,7 @@ async function fillStop(i) {
   const n = pad(i + 1);
   const ph = await getMedia('photo-' + n);
   const src = ph ? URL.createObjectURL(ph) : IMAGE_FILES.includes(i + 1) ? `images/${n}.jpg` : null;
-  if (src) { const f = document.getElementById('photo'); const old = f.querySelector('svg'); const im = new Image(); im.alt = 'صورة ' + STOPS[i].title; im.src = src; im.onload = () => old && old.replaceWith(im); }
+  if (src) { const f = document.getElementById('photo'); const old = f.querySelector('svg'); const im = new Image(); im.alt = 'صورة ' + STOPS[i].title; im.src = src; im.onload = () => old && old.replaceWith(im); im.onerror = () => { if (!im.dataset.f && !ph) { im.dataset.f = 1; im.src = n + '.jpg'; } }; }
   renderOwn(i);
 }
 
@@ -390,7 +390,7 @@ function overviewView() {
   ${STOPS.map((s, i) => `<article class="ov" id="o-${i + 1}">
     <div class="ovhead"><span class="num">${i + 1}</span><h2>${s.title}</h2></div>
     <div class="ovgrid">
-      <div>${IMAGE_FILES.includes(i + 1) ? `<img src="images/${pad(i + 1)}.jpg" alt="${esc(s.title)}" loading="lazy">` : `<div class="nopic">لا توجد صورة بعد</div>`}
+      <div>${IMAGE_FILES.includes(i + 1) ? `<img src="images/${pad(i + 1)}.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('/images/','/')}" alt="${esc(s.title)}" loading="lazy">` : `<div class="nopic">لا توجد صورة بعد</div>`}
         <p class="sum">${s.summary}</p></div>
       <div><h3>الشرح</h3><ol>${s.sentences.map(t => `<li>${t}</li>`).join('')}</ol></div>
     </div>
